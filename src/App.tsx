@@ -4,8 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 import BrandLogo from './components/BrandLogo'
 import Reveal from './components/Reveal'
-
-type Language = 'en' | 'mr'
+import LanguageSwitcher from './components/LanguageSwitcher'
+import { useLanguage } from './context/LanguageContext'
 
 const translations = {
   en: {
@@ -147,28 +147,92 @@ const translations = {
     contact: 'शेतकऱ्यांना जोडणारे. शेतीला सक्षम बनवणारे.',
     footer: 'सर्व हक्क राखीव.',
   },
+
+  hi: {
+    nav: ['होम', 'विशेषताएँ', 'हमारे बारे में', 'संपर्क'],
+    login: 'लॉगिन',
+    start: 'शुरू करें',
+
+    badge: 'भारतीय कृषि को सशक्त बनाना',
+    heading: 'किसानों और बाजारों को सीधे जोड़ने वाला मंच।',
+    description:
+      'पारदर्शी कीमतों, बाजार की जानकारी और स्मार्ट सुझावों के माध्यम से किसानों और खरीदारों को सीधे जोड़ने वाला आधुनिक कृषि मंच।',
+
+    explore: 'प्लेटफॉर्म देखें',
+    discover: 'विशेषताएँ देखें',
+
+    stats: [
+      ['सीधा', 'खरीदार संपर्क'],
+      ['स्मार्ट', 'बाजार जानकारी'],
+      ['उचित', 'मूल्य खोज'],
+    ],
+
+    marketplace: 'कृषि बाजार',
+    farmMarket: 'खेत से बाजार तक',
+    farmers: 'किसान',
+    buyers: 'खरीदार',
+    listProduce: 'अपनी उपज दर्ज करें',
+    discoverProducts: 'उत्पाद खोजें',
+
+    vision: 'हमारा दृष्टिकोण',
+    visionText: 'उचित व्यापार। बेहतर भविष्य।',
+
+    featureLabel: 'हमारी सुविधाएँ',
+    featureTitle: 'कृषि के लिए आवश्यक सुविधाएँ',
+    featureDescription:
+      'कृषि व्यापार को सरल, स्मार्ट और अधिक पारदर्शी बनाने के लिए तकनीक आधारित समाधान।',
+
+    features: [
+      {
+        title: 'लाइव बाजार भाव',
+        description:
+          'फसल बेचने से पहले बाजार भाव देखें और कीमतों की तुलना करें।',
+        icon: '📊',
+      },
+      {
+        title: 'सीधा खरीदार संपर्क',
+        description:
+          'खरीदारों और बड़े व्यापारियों से सीधे जुड़ें।',
+        icon: '🤝',
+      },
+      {
+        title: 'AI मांग पूर्वानुमान',
+        description:
+          'बाजार और पुराने आंकड़ों के आधार पर मांग को समझें।',
+        icon: '🤖',
+      },
+      {
+        title: 'स्मार्ट लॉजिस्टिक्स',
+        description:
+          'उपयुक्त परिवहन खोजें और डिलीवरी की बेहतर योजना बनाएं।',
+        icon: '🚚',
+      },
+    ],
+
+    mission: 'हमारा मिशन',
+    missionTitle: 'हर किसान के लिए बेहतर अवसर।',
+    missionDescription:
+      'KrushiBazar का उद्देश्य बिचौलियों पर निर्भरता कम करना, कीमतों में पारदर्शिता बढ़ाना और किसानों को सही खरीदार तथा बेहतर बाजार अवसर खोजने में मदद करना है।',
+
+    contact: 'किसानों को जोड़ना। कृषि को सशक्त बनाना।',
+    footer: 'सर्वाधिकार सुरक्षित।',
+  },
 }
 
 const sectionLinks = ['#home', '#features', '#about', '#contact']
 
 function App() {
-  const [language, setLanguage] = useState<Language>('en')
+  const { language } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const t = translations[language]
-
-  const toggleLanguage = () => {
-    setLanguage((current) => current === 'en' ? 'mr' : 'en')
-  }
 
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#f8faf7] text-[#183b2a]">
 
-      {/* =========================
-          NAVIGATION BAR
-      ========================== */}
+      {/* NAVIGATION BAR */}
 
       <header className="sticky top-0 z-50 border-b border-green-100 bg-white/90 backdrop-blur-xl">
 
@@ -198,12 +262,7 @@ function App() {
 
           <div className="hidden items-center gap-3 md:flex">
 
-            <button
-              onClick={toggleLanguage}
-              className="rounded-lg border border-green-200 px-4 py-2 text-sm font-bold text-green-800 transition hover:bg-green-50"
-            >
-              {language === 'en' ? 'मराठी' : 'English'}
-            </button>
+            <LanguageSwitcher />
 
             <button className="rounded-lg px-4 py-2 font-semibold text-green-800 transition hover:bg-green-50">
               {t.login}
@@ -255,15 +314,7 @@ function App() {
                 </a>
               ))}
 
-              <button
-                onClick={() => {
-                  toggleLanguage()
-                  closeMenu()
-                }}
-                className="rounded-lg border border-green-200 px-4 py-3 font-semibold text-green-800"
-              >
-                {language === 'en' ? 'मराठी' : 'English'}
-              </button>
+              <LanguageSwitcher />
 
               <a
                 href="#features"
@@ -280,17 +331,12 @@ function App() {
 
       </header>
 
-
-      {/* =========================
-          HERO SECTION
-      ========================== */}
+      {/* HERO SECTION */}
 
       <section
         id="home"
         className="kb-hero relative px-6 py-20 md:py-28"
       >
-
-        {/* Animated Background Orbs */}
 
         <div className="kb-orb kb-orb--green left-[-100px] top-20" />
         <div className="kb-orb kb-orb--gold right-[-80px] bottom-10" />
@@ -402,10 +448,7 @@ function App() {
 
           </div>
 
-
-          {/* =========================
-              MARKETPLACE ILLUSTRATION
-          ========================== */}
+          {/* MARKETPLACE ILLUSTRATION */}
 
           <motion.div
             initial={{ opacity: 0, scale: 0.9, x: 40 }}
@@ -448,7 +491,6 @@ function App() {
 
               </div>
 
-
               {/* Farmer and Buyer Cards */}
 
               <div className="grid grid-cols-2 gap-4">
@@ -470,7 +512,6 @@ function App() {
 
                 </motion.div>
 
-
                 <motion.div
                   whileHover={{ scale: 1.06, y: -4 }}
                   className="kb-hover-card rounded-2xl bg-yellow-50 p-5"
@@ -489,7 +530,6 @@ function App() {
                 </motion.div>
 
               </div>
-
 
               {/* Vision Card */}
 
@@ -526,10 +566,7 @@ function App() {
 
       </section>
 
-
-      {/* =========================
-          FEATURES SECTION
-      ========================== */}
+      {/* FEATURES SECTION */}
 
       <section
         id="features"
@@ -553,7 +590,6 @@ function App() {
             </p>
 
           </Reveal>
-
 
           {/* Feature Cards */}
 
@@ -601,10 +637,7 @@ function App() {
 
       </section>
 
-
-      {/* =========================
-          ABOUT US SECTION
-      ========================== */}
+      {/* ABOUT US SECTION */}
 
       <section
         id="about"
@@ -637,10 +670,7 @@ function App() {
 
       </section>
 
-
-      {/* =========================
-          FOOTER
-      ========================== */}
+      {/* FOOTER */}
 
       <footer
         id="contact"

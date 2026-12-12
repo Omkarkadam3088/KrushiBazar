@@ -9,11 +9,13 @@ import {
 import App from "./App";
 import AuthPage from "./pages/AuthPage";
 import FarmerDashboard from "./pages/FarmerDashboard";
+import BuyerDashboard from "./pages/BuyerDashboard";
 import MarketPrices from "./pages/MarketPrices";
 import Orders from "./pages/Orders";
 import BuyerEnquiries from "./pages/BuyerEnquiries";
 import ComingSoon from "./pages/ComingSoon";
 import FarmerProfile from "./pages/FarmerProfile";
+import MyEnquiries from "./pages/MyEnquiries";
 
 type AuthMode = "login" | "register";
 
@@ -34,25 +36,18 @@ export default function AppRoutes() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />} />
+
         <Route path="/login" element={<AuthRoute mode="login" />} />
         <Route path="/register" element={<AuthRoute mode="register" />} />
 
         <Route path="/farmer" element={<FarmerDashboard />} />
+        <Route path="/buyer" element={<BuyerDashboard />} />
+
         <Route path="/market-prices" element={<MarketPrices />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/buyer-enquiries" element={<BuyerEnquiries />} />
         <Route path="/farmer-profile" element={<FarmerProfile />} />
-
-        <Route
-          path="/buyer"
-          element={
-            <ComingSoon
-              title="Buyer Dashboard"
-              description="Discover agricultural products and connect directly with farmers."
-            />
-          }
-        />
-
+        <Route path="/my-enquiries" element={<MyEnquiries />} />
         <Route
           path="*"
           element={
