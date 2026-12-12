@@ -71,10 +71,10 @@ const initialOrders: Order[] = [
 ];
 
 const statusStyles: Record<OrderStatus, string> = {
-  Pending: "bg-amber-100 text-amber-800",
-  Accepted: "bg-blue-100 text-blue-800",
-  Rejected: "bg-red-100 text-red-800",
-  Completed: "bg-emerald-100 text-emerald-800",
+  Pending: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+  Accepted: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
+  Rejected: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300",
+  Completed: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
 };
 
 export default function Orders() {
@@ -123,7 +123,120 @@ export default function Orders() {
     `₹${amount.toLocaleString("en-IN")}`;
 
   return (
-    <div className="min-h-screen bg-[#f5f8f3] text-slate-800">
+    <div className="orders-page min-h-screen bg-[#f5f8f3] text-slate-800 transition-colors duration-300 dark:bg-[#101a16] dark:text-slate-100">
+
+      <style>{`
+        .dark .orders-page header {
+          background: rgba(16, 26, 22, 0.95);
+          border-color: #263d31;
+        }
+
+        .dark .orders-page .orders-card {
+          background: #192720;
+          border-color: #2b4034;
+        }
+
+        .dark .orders-page .orders-card h2,
+        .dark .orders-page .orders-card .main-text {
+          color: #f1f5f2;
+        }
+
+        .dark .orders-page .muted-text {
+          color: #a1b3a7;
+        }
+
+        .dark .orders-page .table-heading {
+          background: #21342a;
+          color: #b8c9bd;
+        }
+
+        .dark .orders-page tbody {
+          border-color: #2b4034;
+        }
+
+        .dark .orders-page tbody tr {
+          border-color: #2b4034;
+        }
+
+        .dark .orders-page tbody tr:hover {
+          background: rgba(16, 185, 129, 0.07);
+        }
+
+        .dark .orders-page input,
+        .dark .orders-page select {
+          background: #14221a;
+          color: #f1f5f2;
+          border-color: #385143;
+        }
+
+        .dark .orders-page input::placeholder {
+          color: #84988a;
+        }
+
+        .dark .orders-page select option {
+          background: #192720;
+          color: #f1f5f2;
+        }
+
+        .dark .orders-page .back-button {
+          color: #a7f3d0;
+          border-color: #385143;
+        }
+
+        .dark .orders-page .back-button:hover {
+          background: #263d31;
+        }
+
+        .dark .orders-page .demo-notice {
+          background: rgba(120, 83, 20, 0.18);
+          border-color: #795a29;
+          color: #fcd995;
+        }
+
+        .dark .orders-page .success-notice {
+          background: rgba(16, 185, 129, 0.12);
+          border-color: #27634a;
+          color: #a7f3d0;
+        }
+
+        .dark .orders-page .stat-card {
+          background: #192720;
+          border-color: #2b4034;
+        }
+
+        .dark .orders-page .stat-card .neutral-stat {
+          color: #f1f5f2;
+        }
+
+        .dark .orders-page .stat-card .green-stat {
+          color: #6ee7b7;
+        }
+
+        .dark .orders-page .stat-card .amber-stat {
+          color: #fcd34d;
+        }
+
+        .dark .orders-page .stat-card .blue-stat {
+          color: #93c5fd;
+        }
+
+        .dark .orders-page .stat-card .icon-box {
+          background: #263d31;
+        }
+
+        .dark .orders-page .table-footer {
+          border-color: #2b4034;
+        }
+
+        .dark .orders-page .no-action {
+          color: #91a397;
+        }
+
+        .dark .orders-page .empty-text {
+          color: #cbd5ce;
+        }
+      `}</style>
+
       <header className="sticky top-0 z-30 border-b border-emerald-100 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <BrandLogo />
@@ -131,10 +244,11 @@ export default function Orders() {
           <div className="flex items-center gap-3">
             <Link
               to="/farmer"
-              className="rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50"
+              className="back-button rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50"
             >
               Back to Dashboard
             </Link>
+
             <div className="hidden h-10 w-10 items-center justify-center rounded-full bg-emerald-100 font-bold text-emerald-800 sm:flex">
               F
             </div>
@@ -143,25 +257,28 @@ export default function Orders() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+          <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
             Farmer Workspace
           </p>
-          <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+
+          <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Orders Management
           </h1>
-          <p className="mt-2 max-w-2xl text-slate-500">
+
+          <p className="muted-text mt-2 max-w-2xl text-slate-500">
             Manage buyer orders, review requests and track your order progress
             in one place.
           </p>
         </motion.div>
 
-        <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="demo-notice mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <strong>Demo data:</strong> These sample orders are stored in
           temporary page state. Backend and database integration will be
           added later.
@@ -173,7 +290,7 @@ export default function Orders() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800"
+              className="success-notice mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800"
             >
               {notice}
             </motion.div>
@@ -185,25 +302,25 @@ export default function Orders() {
             {
               label: "Total Orders",
               value: totalOrders,
-              color: "text-slate-900",
+              color: "neutral-stat",
               icon: "📦",
             },
             {
               label: "Pending Orders",
               value: pendingOrders,
-              color: "text-amber-700",
+              color: "amber-stat",
               icon: "⏳",
             },
             {
               label: "Accepted Orders",
               value: acceptedOrders,
-              color: "text-blue-700",
+              color: "blue-stat",
               icon: "✓",
             },
             {
               label: "Completed Orders",
               value: completedOrders,
-              color: "text-emerald-700",
+              color: "green-stat",
               icon: "★",
             },
           ].map((stat, index) => (
@@ -212,16 +329,18 @@ export default function Orders() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.08 }}
-              className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              className="stat-card rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="mb-4 flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-500">
+                <p className="muted-text text-sm font-medium text-slate-500">
                   {stat.label}
                 </p>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-xl">
+
+                <span className="icon-box flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-xl">
                   {stat.icon}
                 </span>
               </div>
+
               <p className={`text-3xl font-black ${stat.color}`}>
                 {stat.value}
               </p>
@@ -229,14 +348,16 @@ export default function Orders() {
           ))}
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <section className="orders-card overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+
           <div className="border-b border-slate-100 p-5 sm:p-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">
                   All Orders
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+
+                <p className="muted-text mt-1 text-sm text-slate-500">
                   Review and update the status of buyer orders.
                 </p>
               </div>
@@ -267,7 +388,7 @@ export default function Orders() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left">
-              <thead className="bg-[#f7faf6] text-xs uppercase tracking-wider text-slate-500">
+              <thead className="table-heading bg-[#f7faf6] text-xs uppercase tracking-wider text-slate-500">
                 <tr>
                   <th className="px-6 py-4 font-bold">Order Details</th>
                   <th className="px-6 py-4 font-bold">Buyer</th>
@@ -286,29 +407,30 @@ export default function Orders() {
                     className="transition hover:bg-emerald-50/40"
                   >
                     <td className="px-6 py-5">
-                      <p className="font-bold text-slate-900">
+                      <p className="main-text font-bold text-slate-900">
                         {order.product}
                       </p>
+
                       <p className="mt-1 text-xs text-slate-400">
                         {order.id}
                       </p>
                     </td>
 
                     <td className="px-6 py-5">
-                      <p className="font-semibold text-slate-700">
+                      <p className="main-text font-semibold text-slate-700">
                         {order.buyer}
                       </p>
                     </td>
 
-                    <td className="px-6 py-5 text-sm text-slate-600">
+                    <td className="muted-text px-6 py-5 text-sm text-slate-600">
                       {order.quantity} {order.unit}
                     </td>
 
-                    <td className="px-6 py-5 font-bold text-slate-900">
+                    <td className="main-text px-6 py-5 font-bold text-slate-900">
                       {formatCurrency(order.price)}
                     </td>
 
-                    <td className="px-6 py-5 text-sm text-slate-500">
+                    <td className="muted-text px-6 py-5 text-sm text-slate-500">
                       {order.date}
                     </td>
 
@@ -332,11 +454,12 @@ export default function Orders() {
                             >
                               Accept
                             </button>
+
                             <button
                               onClick={() =>
                                 updateStatus(order.id, "Rejected")
                               }
-                              className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-50"
+                              className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-900/20"
                             >
                               Reject
                             </button>
@@ -356,7 +479,7 @@ export default function Orders() {
 
                         {(order.status === "Completed" ||
                           order.status === "Rejected") && (
-                          <span className="text-xs font-medium text-slate-400">
+                          <span className="no-action text-xs font-medium text-slate-400">
                             No action available
                           </span>
                         )}
@@ -372,10 +495,12 @@ export default function Orders() {
                       className="px-6 py-16 text-center"
                     >
                       <div className="text-4xl">🔍</div>
-                      <p className="mt-3 font-bold text-slate-700">
+
+                      <p className="empty-text mt-3 font-bold text-slate-700">
                         No orders found
                       </p>
-                      <p className="mt-1 text-sm text-slate-400">
+
+                      <p className="muted-text mt-1 text-sm text-slate-400">
                         Try changing your search or status filter.
                       </p>
                     </td>
@@ -385,11 +510,12 @@ export default function Orders() {
             </table>
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-slate-100 px-6 py-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="table-footer flex flex-col gap-2 border-t border-slate-100 px-6 py-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <span>
               Showing {filteredOrders.length} of {orders.length} orders
             </span>
-            <span className="font-medium text-emerald-700">
+
+            <span className="font-medium text-emerald-700 dark:text-emerald-400">
               Connecting Farmers & Markets Directly.
             </span>
           </div>

@@ -1,6 +1,6 @@
 
 @import "tailwindcss";
-
+@custom-variant dark (&:where(.dark, .dark *));
 /* =================================
    KRUSHIBAZAR GLOBAL DESIGN SYSTEM
 ================================= */
@@ -201,4 +201,63 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* ==================================
+   KRUSHIBAZAR BUYER DASHBOARD THEME
+================================== */
+
+.dark .buyer-dashboard {
+  background-color: #0b1711 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .buyer-dashboard [class~="bg-white"],
+.dark .buyer-dashboard [class*="bg-white/"] {
+  background-color: #17251d !important;
+}
+
+.dark .buyer-dashboard [class~="bg-[#f5f8f4]"] {
+  background-color: #0b1711 !important;
+}
+
+.dark .buyer-dashboard [class*="text-slate-"] {
+  color: #cbd5e1 !important;
+}
+
+.dark .buyer-dashboard [class~="text-green-950"],
+.dark .buyer-dashboard [class~="text-slate-900"],
+.dark .buyer-dashboard [class~="text-slate-800"] {
+  color: #f1f5f9 !important;
+}
+
+.dark .buyer-dashboard [class~="border-green-100"],
+.dark .buyer-dashboard [class~="border-slate-100"],
+.dark .buyer-dashboard [class~="border-slate-200"] {
+  border-color: #334b3b !important;
+}
+
+.dark .buyer-dashboard input,
+.dark .buyer-dashboard textarea {
+  background-color: #17251d !important;
+  color: #f1f5f9 !important;
+  border-color: #405b48 !important;
+}
+
+.dark .buyer-dashboard input::placeholder,
+.dark .buyer-dashboard textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.dark .buyer-dashboard [class~="bg-green-50"],
+.dark .buyer-dashboard [class~="bg-green-100"] {
+  background-color: #203c2a !important;
+}
+
+.dark .buyer-dashboard [class~="text-green-700"],
+.dark .buyer-dashboard [class~="text-green-800"] {
+  color: #86efac !important;
+}
+
+.dark .buyer-dashboard [class~="border-dashed"] {
+  border-color: #405b48 !important;
 }

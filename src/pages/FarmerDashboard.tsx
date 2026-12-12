@@ -3,17 +3,7 @@ import { useState, type FormEvent, type ChangeEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import BrandLogo from "../components/BrandLogo";
-
-interface Product {
-  id: number;
-  name: string;
-  category: string;
-  quantity: number;
-  unit: string;
-  price: number;
-  image: string;
-  status: "Available";
-}
+import type { Product } from "../types/product";
 
 const initialProducts: Product[] = [
   {
@@ -75,8 +65,8 @@ export default function FarmerDashboard() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [imageError, setImageError] = useState("");
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<string | number | null>(null);
+  const [deleteId, setDeleteId] = useState<string | number | null>(null);
   const [formData, setFormData] = useState(emptyForm);
 
   const totalQuantity = products.reduce(
@@ -89,7 +79,6 @@ export default function FarmerDashboard() {
     window.setTimeout(() => setSuccessMessage(""), 3500);
   };
 
-  // Sidebar navigation
   const handleMenuClick = (item: string) => {
     setMobileMenu(false);
 
@@ -116,7 +105,6 @@ export default function FarmerDashboard() {
     setActiveMenu(item);
   };
 
-  // Upload product image
   const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
 
@@ -154,7 +142,6 @@ export default function FarmerDashboard() {
     reader.readAsDataURL(file);
   };
 
-  // Open form for adding a product
   const openAddForm = () => {
     setEditingId(null);
     setFormData(emptyForm);
@@ -162,7 +149,6 @@ export default function FarmerDashboard() {
     setShowForm(true);
   };
 
-  // Open form with existing product details
   const openEditForm = (product: Product) => {
     setEditingId(product.id);
 
@@ -179,7 +165,6 @@ export default function FarmerDashboard() {
     setShowForm(true);
   };
 
-  // Add or update product
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -213,7 +198,6 @@ export default function FarmerDashboard() {
     setShowForm(false);
   };
 
-  // Delete product
   const handleDelete = () => {
     if (deleteId === null) return;
 
@@ -253,8 +237,124 @@ export default function FarmerDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f5f8f5] text-gray-800">
-      {/* Mobile overlay */}
+    <div className="farmer-dashboard min-h-screen bg-[#f5f8f5] text-gray-800 transition-colors duration-300">
+      <style>{`
+        .dark .farmer-dashboard {
+          background-color: #111827 !important;
+          color: #e5e7eb !important;
+        }
+
+        .dark .farmer-dashboard .bg-white {
+          background-color: #1f2937 !important;
+        }
+
+        .dark .farmer-dashboard .bg-\\[\\#f5f8f5\\] {
+          background-color: #111827 !important;
+        }
+
+        .dark .farmer-dashboard .text-gray-900,
+        .dark .farmer-dashboard .text-gray-800,
+        .dark .farmer-dashboard .text-gray-700,
+        .dark .farmer-dashboard .text-gray-600 {
+          color: #e5e7eb !important;
+        }
+
+        .dark .farmer-dashboard .text-gray-500,
+        .dark .farmer-dashboard .text-gray-400 {
+          color: #9ca3af !important;
+        }
+
+        .dark .farmer-dashboard .text-green-950 {
+          color: #bbf7d0 !important;
+        }
+
+        .dark .farmer-dashboard .text-green-900 {
+          color: #a7f3d0 !important;
+        }
+
+        .dark .farmer-dashboard .border-gray-50,
+        .dark .farmer-dashboard .border-gray-100,
+        .dark .farmer-dashboard .border-gray-200,
+        .dark .farmer-dashboard .border-green-100 {
+          border-color: #374151 !important;
+        }
+
+        .dark .farmer-dashboard tbody tr {
+          border-color: #374151 !important;
+        }
+
+        .dark .farmer-dashboard tbody tr:hover {
+          background-color: #273449 !important;
+        }
+
+        .dark .farmer-dashboard input,
+        .dark .farmer-dashboard select {
+          background-color: #111827 !important;
+          color: #f9fafb !important;
+          border-color: #4b5563 !important;
+        }
+
+        .dark .farmer-dashboard input::placeholder {
+          color: #9ca3af !important;
+        }
+
+        .dark .farmer-dashboard label {
+          color: #e5e7eb !important;
+        }
+
+        .dark .farmer-dashboard .bg-gray-100 {
+          background-color: #374151 !important;
+          color: #e5e7eb !important;
+        }
+
+        .dark .farmer-dashboard .hover\\:bg-gray-50:hover {
+          background-color: #374151 !important;
+        }
+
+        .dark .farmer-dashboard .border-dashed {
+          border-color: #4b5563 !important;
+        }
+
+        .dark .farmer-dashboard .bg-green-50 {
+          background-color: #263b32 !important;
+        }
+
+        .dark .farmer-dashboard .text-green-800 {
+          color: #86efac !important;
+        }
+
+        .dark .farmer-dashboard .bg-green-100 {
+          background-color: #244b36 !important;
+        }
+
+        .dark .farmer-dashboard .text-green-700 {
+          color: #86efac !important;
+        }
+
+        .dark .farmer-dashboard .bg-yellow-100,
+        .dark .farmer-dashboard .bg-blue-100,
+        .dark .farmer-dashboard .bg-purple-100 {
+          background-color: #374151 !important;
+        }
+
+        .dark .farmer-dashboard .text-blue-700 {
+          color: #93c5fd !important;
+        }
+
+        .dark .farmer-dashboard .text-red-600 {
+          color: #fca5a5 !important;
+        }
+
+        .dark .farmer-dashboard .bg-red-50 {
+          background-color: #451f28 !important;
+        }
+
+        .dark .farmer-dashboard .bg-blue-50 {
+          background-color: #1e3a5f !important;
+        }
+      `}</style>
+
+      {/* Mobile Overlay */}
       {mobileMenu && (
         <div
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -312,7 +412,7 @@ export default function FarmerDashboard() {
         </div>
       </aside>
 
-      {/* Main content */}
+      {/* Main Content */}
       <main className="min-h-screen lg:ml-72">
         {/* Topbar */}
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-green-100 bg-white/90 px-5 backdrop-blur-md md:px-8">
@@ -365,7 +465,7 @@ export default function FarmerDashboard() {
         </header>
 
         <div className="p-5 md:p-8">
-          {/* Welcome banner */}
+          {/* Welcome Banner */}
           <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-green-950 via-green-800 to-green-700 p-7 text-white md:p-10">
             <div className="relative z-10 max-w-2xl">
               <p className="mb-2 text-sm font-medium text-green-200">
@@ -395,7 +495,7 @@ export default function FarmerDashboard() {
             <div className="absolute -bottom-24 right-32 h-56 w-56 rounded-full bg-yellow-400/10 blur-2xl" />
           </section>
 
-          {/* Success message */}
+          {/* Success Message */}
           <AnimatePresence>
             {successMessage && (
               <motion.div
@@ -435,7 +535,7 @@ export default function FarmerDashboard() {
             ))}
           </section>
 
-          {/* Product section */}
+          {/* Product Section */}
           <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:p-7">
             <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
@@ -798,7 +898,7 @@ export default function FarmerDashboard() {
         )}
       </AnimatePresence>
 
-      {/* Delete confirmation modal */}
+      {/* Delete Confirmation Modal */}
       <AnimatePresence>
         {deleteId !== null && (
           <motion.div

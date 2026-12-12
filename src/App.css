@@ -182,3 +182,112 @@
     border-right-color: var(--border);
   }
 }
+
+/* =================================
+   KRUSHIBAZAR FARMER DASHBOARD
+   GLOBAL DARK MODE
+================================= */
+
+.dark .farmer-dashboard {
+  background-color: #111827 !important;
+  color: #e5e7eb !important;
+}
+
+/* Sidebar, topbar, cards and modals */
+.dark .farmer-dashboard .bg-white {
+  background-color: #1f2937 !important;
+}
+
+/* Main background */
+.dark .farmer-dashboard .bg-\[\#f5f8f5\] {
+  background-color: #111827 !important;
+}
+
+/* Text colors */
+.dark .farmer-dashboard .text-gray-900,
+.dark .farmer-dashboard .text-gray-800,
+.dark .farmer-dashboard .text-gray-700,
+.dark .farmer-dashboard .text-gray-600 {
+  color: #e5e7eb !important;
+}
+
+.dark .farmer-dashboard .text-gray-500,
+.dark .farmer-dashboard .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+.dark .farmer-dashboard .text-green-950 {
+  color: #bbf7d0 !important;
+}
+
+.dark .farmer-dashboard .text-green-900 {
+  color: #a7f3d0 !important;
+}
+
+/* Borders */
+.dark .farmer-dashboard .border-gray-50,
+.dark .farmer-dashboard .border-gray-100,
+.dark .farmer-dashboard .border-gray-200,
+.dark .farmer-dashboard .border-green-100 {
+  border-color: #374151 !important;
+}
+
+/* Table */
+.dark .farmer-dashboard tbody tr {
+  border-color: #374151 !important;
+}
+
+.dark .farmer-dashboard .hover\:bg-green-50\/50:hover {
+  background-color: #273449 !important;
+}
+
+/* Form inputs */
+.dark .farmer-dashboard input,
+.dark .farmer-dashboard select {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+}
+
+.dark .farmer-dashboard input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Form labels */
+.dark .farmer-dashboard label {
+  color: #e5e7eb !important;
+}
+
+/* Modal close and cancel buttons */
+.dark .farmer-dashboard .bg-gray-100 {
+  background-color: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+.dark .farmer-dashboard .hover\:bg-gray-50:hover {
+  background-color: #374151 !important;
+}
+
+/* Empty states */
+.dark .farmer-dashboard .border-dashed {
+  border-color: #4b5563 !important;
+}
+
+/* Support section */
+.dark .farmer-dashboard .bg-green-50 {
+  background-color: #263b32 !important;
+}
+
+.dark .farmer-dashboard .text-green-800 {
+  color: #86efac !important;
+}
+
+/* Notifications */
+.dark .farmer-dashboard .bg-green-100 {
+  background-color: #244b36 !important;
+}
+
+.dark .farmer-dashboard .text-green-700 {
+  color: #86efac !important;
+}
+

@@ -16,6 +16,8 @@ import BuyerEnquiries from "./pages/BuyerEnquiries";
 import ComingSoon from "./pages/ComingSoon";
 import FarmerProfile from "./pages/FarmerProfile";
 import MyEnquiries from "./pages/MyEnquiries";
+import BuyerProfile from "./pages/BuyerProfile";
+import AdminDashboard from "./pages/AdminDashboard";
 
 type AuthMode = "login" | "register";
 
@@ -40,14 +42,22 @@ export default function AppRoutes() {
         <Route path="/login" element={<AuthRoute mode="login" />} />
         <Route path="/register" element={<AuthRoute mode="register" />} />
 
+        {/* Dashboards */}
         <Route path="/farmer" element={<FarmerDashboard />} />
         <Route path="/buyer" element={<BuyerDashboard />} />
 
+        {/* Marketplace */}
         <Route path="/market-prices" element={<MarketPrices />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/buyer-enquiries" element={<BuyerEnquiries />} />
-        <Route path="/farmer-profile" element={<FarmerProfile />} />
         <Route path="/my-enquiries" element={<MyEnquiries />} />
+
+        {/* Profiles */}
+        <Route path="/farmer-profile" element={<FarmerProfile />} />
+        <Route path="/buyer-profile" element={<BuyerProfile />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+
+        {/* 404 Page */}
         <Route
           path="*"
           element={
